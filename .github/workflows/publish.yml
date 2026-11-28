@@ -3,7 +3,8 @@ name: Publish
 on: workflow_dispatch
 
 env:
-  RUST_TOOLCHAIN: nightly
+  # Temporary: until upstream `stat` bug is fixed in Rust STD
+  RUST_TOOLCHAIN: nightly-2026-10-18
   CRATE_NAME: rs-matter-espidf
   TARGET: riscv32imc-esp-espidf
   IDF_VERSION: v5.5.5
