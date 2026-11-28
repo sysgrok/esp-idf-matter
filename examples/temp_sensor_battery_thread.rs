@@ -54,42 +54,42 @@ mod example {
 
     use alloc::sync::Arc;
 
-    use esp_idf_matter::matter::utils::timers::{Instant, Timer};
+    use rs_matter_espidf::matter::utils::timers::{Instant, Timer};
 
-    use esp_idf_matter::error::to_net_error;
-    use esp_idf_matter::init_async_io;
-    use esp_idf_matter::matter::crypto::{default_crypto, Crypto};
-    use esp_idf_matter::matter::dm::clusters::basic_info::BasicInfoConfig;
-    use esp_idf_matter::matter::dm::clusters::decl::temperature_measurement::{
+    use rs_matter_espidf::error::to_net_error;
+    use rs_matter_espidf::init_async_io;
+    use rs_matter_espidf::matter::crypto::{default_crypto, Crypto};
+    use rs_matter_espidf::matter::dm::clusters::basic_info::BasicInfoConfig;
+    use rs_matter_espidf::matter::dm::clusters::decl::temperature_measurement::{
         self, ClusterHandler as _,
     };
-    use esp_idf_matter::matter::dm::clusters::desc::{self, ClusterHandler as _, DescHandler};
-    use esp_idf_matter::matter::dm::clusters::icd_mgmt::{
+    use rs_matter_espidf::matter::dm::clusters::desc::{self, ClusterHandler as _, DescHandler};
+    use rs_matter_espidf::matter::dm::clusters::icd_mgmt::{
         ClusterHandler as _, Icd, IcdModeConfig, IcdPowerMode, LitIcd, LitIcdMgmtHandler,
         OperatingModeEnum,
     };
-    use esp_idf_matter::matter::dm::clusters::time_sync::client::TimeSyncClient;
-    use esp_idf_matter::matter::dm::clusters::time_sync::{TimeGranularity, TimeSource, UtcTime};
-    use esp_idf_matter::matter::dm::devices::test::{
+    use rs_matter_espidf::matter::dm::clusters::time_sync::client::TimeSyncClient;
+    use rs_matter_espidf::matter::dm::clusters::time_sync::{TimeGranularity, TimeSource, UtcTime};
+    use rs_matter_espidf::matter::dm::devices::test::{
         DAC_PRIVKEY, TEST_DEV_ATT, TEST_DEV_COMM, TEST_DEV_DET,
     };
-    use esp_idf_matter::matter::dm::devices::DEV_TYPE_ROOT_NODE;
-    use esp_idf_matter::matter::dm::endpoints::ROOT_ENDPOINT_ID;
-    use esp_idf_matter::matter::dm::{
+    use rs_matter_espidf::matter::dm::devices::DEV_TYPE_ROOT_NODE;
+    use rs_matter_espidf::matter::dm::endpoints::ROOT_ENDPOINT_ID;
+    use rs_matter_espidf::matter::dm::{
         Async, AsyncHandler, Cluster, Dataver, DeviceType, EmptyHandler, Endpoint, HandlerContext,
         MatchContext, Node, ReadContext, ReadReply,
     };
-    use esp_idf_matter::matter::error::{Error, ErrorCode};
-    use esp_idf_matter::matter::stack::wireless::BTP_BUMP_SIZE;
-    use esp_idf_matter::matter::stack::MatterStack;
-    use esp_idf_matter::matter::tlv::Nullable;
-    use esp_idf_matter::matter::utils::epoch::MATTER_EPOCH_SECS;
-    use esp_idf_matter::matter::utils::futures::{select, select3, Coalesce, Either};
-    use esp_idf_matter::matter::utils::init::InitMaybeUninit;
-    use esp_idf_matter::matter::{clusters, devices, with, Matter};
-    use esp_idf_matter::persist::EspKvBlobStore;
-    use esp_idf_matter::sw_diag::EspSwDiag;
-    use esp_idf_matter::wireless::{EspMatterThread, EspThreadNetwork};
+    use rs_matter_espidf::matter::error::{Error, ErrorCode};
+    use rs_matter_espidf::matter::stack::wireless::BTP_BUMP_SIZE;
+    use rs_matter_espidf::matter::stack::MatterStack;
+    use rs_matter_espidf::matter::tlv::Nullable;
+    use rs_matter_espidf::matter::utils::epoch::MATTER_EPOCH_SECS;
+    use rs_matter_espidf::matter::utils::futures::{select, select3, Coalesce, Either};
+    use rs_matter_espidf::matter::utils::init::InitMaybeUninit;
+    use rs_matter_espidf::matter::{clusters, devices, with, Matter};
+    use rs_matter_espidf::persist::EspKvBlobStore;
+    use rs_matter_espidf::sw_diag::EspSwDiag;
+    use rs_matter_espidf::wireless::{EspMatterThread, EspThreadNetwork};
 
     use esp_idf_svc::eventloop::EspSystemEventLoop;
     use esp_idf_svc::hal::gpio::{Input, PinDriver, Pull};

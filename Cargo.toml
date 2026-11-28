@@ -1,13 +1,13 @@
 [package]
-name = "esp-idf-matter"
-version = "0.1.0"
+name = "rs-matter-espidf"
+version = "0.2.0"
 authors = ["ivmarkov <ivan.markov@gmail.com>"]
 edition = "2021"
 resolver = "2"
 categories = ["embedded", "hardware-support"]
 keywords = ["matter", "embedded", "esp-idf", "esp32"]
 description = "Run rs-matter on Espressif chips with ESP IDF"
-repository = "https://github.com/sysgrok/esp-idf-matter"
+repository = "https://github.com/sysgrok/rs-matter-espidf"
 license = "MIT OR Apache-2.0"
 readme = "README.md"
 build = "build.rs"

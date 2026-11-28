@@ -15,6 +15,11 @@ use crate::error::to_persist_error;
 
 type SKey = String<5>;
 
+/// The NVS namespace of `EspKvBlobStore::new_default`.
+///
+/// Devices keep their Matter state in it, so it must not change.
+const DEFAULT_NAMESPACE: &str = "esp-idf-matter";
+
 /// A `KvBlobStore`` implementation that uses the ESP IDF NVS API
 /// to store and load the BLOBs.
 ///
@@ -29,7 +34,7 @@ where
 {
     /// Create a new KV BLOB store instance that would persist in namespace `esp-idf-matter`.
     pub fn new_default(nvs: EspNvsPartition<T>) -> Result<Self, EspError> {
-        Self::new(nvs, "esp-idf-matter")
+        Self::new(nvs, DEFAULT_NAMESPACE)
     }
 
     /// Create a new KV BLOB store instance.

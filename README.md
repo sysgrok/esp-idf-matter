@@ -1,8 +1,8 @@
-# ![alt text](https://avatars.githubusercontent.com/u/61027988?s=48&v=4 "esp-idf-matter") Run [rs-matter](https://github.com/project-chip/rs-matter) on Espressif chips with [ESP-IDF](https://github.com/esp-rs/esp-idf-svc)
+# ![alt text](https://avatars.githubusercontent.com/u/61027988?s=48&v=4 "rs-matter-espidf") Run [rs-matter](https://github.com/project-chip/rs-matter) on Espressif chips with [ESP-IDF](https://github.com/esp-rs/esp-idf-svc)
 
-[![CI](https://github.com/ivmarkov/esp-idf-matter/actions/workflows/ci.yml/badge.svg)](https://github.com/ivmarkov/esp-idf-matter/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/esp-idf-matter.svg)](https://crates.io/crates/esp-idf-matter)
-[![Documentation](https://img.shields.io/badge/docs-esp--rs-brightgreen)](https://ivmarkov.github.io/esp-idf-matter/esp_idf_matter/index.html)
+[![CI](https://github.com/sysgrok/rs-matter-espidf/actions/workflows/ci.yml/badge.svg)](https://github.com/sysgrok/rs-matter-espidf/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/rs-matter-espidf.svg)](https://crates.io/crates/rs-matter-espidf)
+[![Documentation](https://docs.rs/rs-matter-espidf/badge.svg)](https://docs.rs/rs-matter-espidf)
 [![Matrix](https://img.shields.io/matrix/matter-rs:matrix.org?label=join%20matrix&color=BEC5C9&logo=matrix)](https://matrix.to/#/#matter-rs:matrix.org)
 
 ## Overview
@@ -49,24 +49,24 @@ mod example {
 
     use alloc::sync::Arc;
 
-    use esp_idf_matter::init_async_io;
-    use esp_idf_matter::matter::crypto::{default_crypto, Crypto};
-    use esp_idf_matter::matter::dm::clusters::app::on_off::test::TestOnOffDeviceLogic;
-    use esp_idf_matter::matter::dm::clusters::app::on_off::{self, OnOffHandler, OnOffHooks};
-    use esp_idf_matter::matter::dm::clusters::desc::{self, ClusterHandler as _, DescHandler};
-    use esp_idf_matter::matter::dm::devices::test::{
+    use rs_matter_espidf::init_async_io;
+    use rs_matter_espidf::matter::crypto::{default_crypto, Crypto};
+    use rs_matter_espidf::matter::dm::clusters::app::on_off::test::TestOnOffDeviceLogic;
+    use rs_matter_espidf::matter::dm::clusters::app::on_off::{self, OnOffHandler, OnOffHooks};
+    use rs_matter_espidf::matter::dm::clusters::desc::{self, ClusterHandler as _, DescHandler};
+    use rs_matter_espidf::matter::dm::devices::test::{
         DAC_PRIVKEY, TEST_DEV_ATT, TEST_DEV_COMM, TEST_DEV_DET,
     };
-    use esp_idf_matter::matter::dm::devices::DEV_TYPE_ON_OFF_LIGHT;
-    use esp_idf_matter::matter::dm::endpoints::ROOT_ENDPOINT_ID;
-    use esp_idf_matter::matter::dm::{Async, Dataver, EmptyHandler, Endpoint, Node};
-    use esp_idf_matter::matter::persist::{DummyKvBlobStore, VENDOR_KEYS_START};
-    use esp_idf_matter::matter::stack::wireless::BTP_BUMP_SIZE;
-    use esp_idf_matter::matter::stack::MatterStack;
-    use esp_idf_matter::matter::utils::init::InitMaybeUninit;
-    use esp_idf_matter::matter::{clusters, devices, root_endpoint};
-    use esp_idf_matter::sw_diag::EspSwDiag;
-    use esp_idf_matter::wireless::{EspMatterWifi, EspWifiNetwork};
+    use rs_matter_espidf::matter::dm::devices::DEV_TYPE_ON_OFF_LIGHT;
+    use rs_matter_espidf::matter::dm::endpoints::ROOT_ENDPOINT_ID;
+    use rs_matter_espidf::matter::dm::{Async, Dataver, EmptyHandler, Endpoint, Node};
+    use rs_matter_espidf::matter::persist::{DummyKvBlobStore, VENDOR_KEYS_START};
+    use rs_matter_espidf::matter::stack::wireless::BTP_BUMP_SIZE;
+    use rs_matter_espidf::matter::stack::MatterStack;
+    use rs_matter_espidf::matter::utils::init::InitMaybeUninit;
+    use rs_matter_espidf::matter::{clusters, devices, root_endpoint};
+    use rs_matter_espidf::sw_diag::EspSwDiag;
+    use rs_matter_espidf::wireless::{EspMatterWifi, EspWifiNetwork};
 
     #[cfg(esp_idf_bt_bluedroid_enabled)]
     use esp_idf_svc::bt::reduce_bt_memory;

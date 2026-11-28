@@ -5,8 +5,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
+## [0.2.0] - 2027-11-28
+- Breaking: the crate is renamed from `esp-idf-matter` to `rs-matter-espidf`; the NVS namespace of `EspKvBlobStore::new_default` stays `esp-idf-matter`
 - Update to `rs-matter` 0.5
 - Fix: the Thread network scan finds the network names, as it uses an MLE Discovery scan rather than a beacon scan; it keeps the strongest answer of each network and reports the strongest networks first. Needs `esp-idf-svc` with `EspThread::discover`
 - Update to `esp-idf-svc` 0.54
