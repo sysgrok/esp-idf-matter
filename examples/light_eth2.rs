@@ -25,27 +25,27 @@ mod example {
 
     use alloc::sync::Arc;
 
-    use esp_idf_matter::init_async_io;
-    use esp_idf_matter::matter::crypto::{default_crypto, Crypto};
-    use esp_idf_matter::matter::dm::clusters::app::on_off::test::TestOnOffDeviceLogic;
-    use esp_idf_matter::matter::dm::clusters::app::on_off::{self, OnOffHandler, OnOffHooks};
-    use esp_idf_matter::matter::dm::clusters::desc::{ClusterHandler as _, DescHandler};
-    use esp_idf_matter::matter::dm::clusters::gen_diag::InterfaceTypeEnum;
-    use esp_idf_matter::matter::dm::devices::test::{
+    use rs_matter_espidf::init_async_io;
+    use rs_matter_espidf::matter::crypto::{default_crypto, Crypto};
+    use rs_matter_espidf::matter::dm::clusters::app::on_off::test::TestOnOffDeviceLogic;
+    use rs_matter_espidf::matter::dm::clusters::app::on_off::{self, OnOffHandler, OnOffHooks};
+    use rs_matter_espidf::matter::dm::clusters::desc::{ClusterHandler as _, DescHandler};
+    use rs_matter_espidf::matter::dm::clusters::gen_diag::InterfaceTypeEnum;
+    use rs_matter_espidf::matter::dm::devices::test::{
         DAC_PRIVKEY, TEST_DEV_ATT, TEST_DEV_COMM, TEST_DEV_DET,
     };
-    use esp_idf_matter::matter::dm::devices::DEV_TYPE_ON_OFF_LIGHT;
-    use esp_idf_matter::matter::dm::endpoints::ROOT_ENDPOINT_ID;
-    use esp_idf_matter::matter::dm::networks::eth::EthNetwork;
-    use esp_idf_matter::matter::dm::{Async, Dataver, EmptyHandler, Endpoint, Node};
-    use esp_idf_matter::matter::persist::{DummyKvBlobStore, VENDOR_KEYS_START};
-    use esp_idf_matter::matter::stack::eth::PreexistingEthernet;
-    use esp_idf_matter::matter::stack::MatterStack;
-    use esp_idf_matter::matter::utils::init::InitMaybeUninit;
-    use esp_idf_matter::matter::{clusters, devices, root_endpoint};
-    use esp_idf_matter::netif::{EspMatterNetStack, EspMatterNetif};
-    use esp_idf_matter::sw_diag::EspSwDiag;
-    use esp_idf_matter::thread::EspMatterThreadSrp;
+    use rs_matter_espidf::matter::dm::devices::DEV_TYPE_ON_OFF_LIGHT;
+    use rs_matter_espidf::matter::dm::endpoints::ROOT_ENDPOINT_ID;
+    use rs_matter_espidf::matter::dm::networks::eth::EthNetwork;
+    use rs_matter_espidf::matter::dm::{Async, Dataver, EmptyHandler, Endpoint, Node};
+    use rs_matter_espidf::matter::persist::{DummyKvBlobStore, VENDOR_KEYS_START};
+    use rs_matter_espidf::matter::stack::eth::PreexistingEthernet;
+    use rs_matter_espidf::matter::stack::MatterStack;
+    use rs_matter_espidf::matter::utils::init::InitMaybeUninit;
+    use rs_matter_espidf::matter::{clusters, devices, root_endpoint};
+    use rs_matter_espidf::netif::{EspMatterNetStack, EspMatterNetif};
+    use rs_matter_espidf::sw_diag::EspSwDiag;
+    use rs_matter_espidf::thread::EspMatterThreadSrp;
 
     use esp_idf_svc::eventloop::EspSystemEventLoop;
     use esp_idf_svc::hal::peripherals::Peripherals;

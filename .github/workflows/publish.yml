@@ -4,7 +4,7 @@ on: workflow_dispatch
 
 env:
   RUST_TOOLCHAIN: nightly
-  CRATE_NAME: esp-idf-matter
+  CRATE_NAME: rs-matter-espidf
   TARGET: riscv32imc-esp-espidf
   IDF_VERSION: v5.5.5
 

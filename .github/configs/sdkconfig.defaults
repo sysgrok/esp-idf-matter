@@ -12,7 +12,7 @@ CONFIG_BT_ENABLED=y
 
 # The Bluetooth host to build against - flip these two to switch.
 #
-# `esp-idf-matter` provides a BTP GATT peripheral for either host, and picks the matching
+# `rs-matter-espidf` provides a BTP GATT peripheral for either host, and picks the matching
 # implementation off these options.
 #
 # NimBLE has a substantially smaller RAM footprint than Bluedroid, which is what allows BLE to
