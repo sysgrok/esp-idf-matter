@@ -8,10 +8,12 @@
 ## Overview
 
 Everything necessary to run [`rs-matter`](https://github.com/project-chip/rs-matter) on the ESP-IDF:
-* Bluedroid implementation of `rs-matter`'s `GattPeripheral` for BLE comissioning support.
-* `rs_matter::stack` support with `Netif`, `Ble`, `Wireless` (all of Wifi / Thread / Ethernet) and `KvBlobStore` implementations.
+* Bluedroid and NimBLE wiring of `rs-matter`'s BTP protocol - both Peripheral (for Matter accessories) and Central (for Matter controllers) are supported.
+* ESP Wifi wiring for Matter nodes operating over Wifi.
+* ESP OpenThread wiring for Matter nodes operating over Thread.
+* `KvBlobStore` implementation over ESP-IDF's NVS component, for storing non-volatile settings in flash.
 
-Since ESP-IDF does support the Rust Standard Library, UDP networking just works.
+Since ESP-IDF does support the Rust Standard Library, both UDP and TCP networking just works.
 
 ## Example
 
